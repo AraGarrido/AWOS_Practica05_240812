@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/fifa" class="text-white hover:text-white/80 transition flex items-center gap-2">
+                    ← Volver a FIFA
+                </a>
+                <h1 class="text-2xl font-bold text-white">Búsqueda de Jugadores</h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12">
+        
+        <!-- Search Box -->
+        <div class="max-w-3xl mx-auto mb-12">
+    <form action="/fifa/players/search" method="GET" class="flex flex-col md:flex-row gap-4">
+        <input type="text" 
+               name="name" 
+               value="<%= searchTerm %>"
+               placeholder="Ej: Messi, Ronaldo, Chicharito..."
+               class="flex-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white">
+        
+        <select name="league" class="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white">
+            <option class="bg-pink-50" value="253">🇺🇸 MLS (Inter Miami)</option>
+            <option class="bg-pink-50" value="307">🇸🇦 Saudi Pro League</option>
+            <option class="bg-pink-50" value="262">🇲🇽 Liga MX</option>
+            <option class="bg-pink-50" value="140">🇪🇸 La Liga (España)</option>
+            <option class="bg-pink-50" value="39">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
+        </select>
+        
+        <input type="hidden" name="season" value="2024">
+
+        <button type="submit" 
+                class="bg-fifa-green hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition whitespace-nowrap">
+            Buscar
+        </button>
+    </form>
+</div>
+
+        <!-- Error Message -->
+        <% if (error) { %>
+            <div class="bg-red-500/20 border border-red-500/50 text-red-200 p-4 rounded-lg mb-8">
+                ⚠️ <%= error %>
+            </div>
+        <% } %>
+
+        <!-- Results -->
+        <% if (players && players.length > 0) { %>
+            <h2 class="text-2xl font-bold text-white mb-6">
+                Resultados para "<%= searchTerm %>" (<%= players.length %> encontrados)
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <% players.slice(0, 12).forEach(player => { %>
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl overflow-hidden border border-white/20 hover:transform hover:scale-105 transition duration-300">
+                        
+                        <!-- Player Photo -->
+                        <div class="aspect-square bg-gradient-to-br from-fifa-green/20 to-fifa-blue/20 flex items-center justify-center p-4">
+                            <% if (player.player.photo) { %>
+                                <img src="<%= player.player.photo %>" 
+                                     alt="<%= player.player.name %>"
+                                     class="w-full h-full object-contain">
+                            <% } else { %>
+                                <div class="text-8xl text-white/30">👤</div>
+                            <% } %>
+                        </div>
+                        
+                        <!-- Player Info -->
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-white mb-1"><%= player.player.name %></h3>
+                            <p class="text-white/60 text-sm mb-2"><%= player.player.age %> años</p>
+                            
+                            <div class="space-y-1 text-sm">
+                                <p class="text-white/80">
+                                    <span class="text-white/40">Nacionalidad:</span> 
+                                    <%= player.player.nationality %>
+                                </p>
+                                <p class="text-white/80">
+                                    <span class="text-white/40">Posición:</span> 
+                                    <%= player.statistics[0].games.position || 'No especificada' %>
+                                </p>
+                                <p class="text-white/80">
+                                    <span class="text-white/40">Equipo:</span> 
+                                    <%= player.statistics[0].team.name %>
+                                </p>
+                                <p class="text-white/80">
+                                    <span class="text-white/40">Goles:</span> 
+                                    <span class="text-yellow-400 font-bold"><%= player.statistics[0].goals.total || 0 %></span>
+                                </p>
+                                <p class="text-white/80">
+                                    <span class="text-white/40">Asistencias:</span> 
+                                    <span class="text-blue-400 font-bold"><%= player.statistics[0].goals.assists || 0 %></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+            
+            <% if (players.length > 12) { %>
+                <p class="text-white/60 text-center mt-8">
+                    Mostrando 12 de <%= players.length %> jugadores encontrados
+                </p>
+            <% } %>
+            
+        <% } else if (searchTerm && !error) { %>
+            <div class="text-center py-12">
+                <p class="text-white/60 text-xl">No se encontraron jugadores para "<%= searchTerm %>"</p>
+                <p class="text-white/40 mt-2">Intenta con otro nombre</p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

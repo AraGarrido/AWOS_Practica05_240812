@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="text-white hover:text-white/80 transition flex items-center gap-2">
+                    ← Volver al Inicio
+                </a>
+                <h1 class="text-2xl font-bold text-white">⚽ FIFA / Football API</h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12">
+        <h2 class="text-4xl font-bold text-white mb-4 text-center">Explora el Mundo del Fútbol</h2>
+        <p class="text-white/60 text-center mb-12 max-w-2xl mx-auto">
+            Consulta jugadores, equipos, estadísticas y resultados de ligas de todo el mundo
+        </p>
+
+        <!-- Search Box -->
+        <div class="max-w-2xl mx-auto mb-16">
+            <form action="/fifa/players/search" method="GET" class="flex flex-col md:flex-row gap-4">
+                <input type="text" 
+                       name="name" 
+                       placeholder="Buscar jugador (ej: Messi, Ronaldo, Chicharito...)"
+                       class="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40">
+                <button type="submit" 
+                        class="bg-fifa-green hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                    Buscar Jugador
+                </button>
+            </form>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Top Scorers Card -->
+            <a href="/fifa/players/topscorers" class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition group">
+                <div class="text-5xl mb-4">⚽</div>
+                <h3 class="text-xl font-bold text-white mb-2">Top Goleadores</h3>
+                <p class="text-white/60 text-sm mb-4">Máximos goleadores de la temporada 2024 en Liga MX</p>
+                <span class="text-fifa-green group-hover:text-green-400 text-sm font-semibold">Ver ranking →</span>
+            </a>
+
+            <!-- Teams Card -->
+            <a href="/fifa/teams" class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition group">
+                <div class="text-5xl mb-4">🏆</div>
+                <h3 class="text-xl font-bold text-white mb-2">Equipos</h3>
+                <p class="text-white/60 text-sm mb-4">Equipos de la Liga MX con escudos y estadísticas</p>
+                <span class="text-fifa-green group-hover:text-green-400 text-sm font-semibold">Ver equipos →</span>
+            </a>
+
+            <!-- Leagues Card -->
+            <a href="/fifa/leagues" class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition group">
+                <div class="text-5xl mb-4">🌎</div>
+                <h3 class="text-xl font-bold text-white mb-2">Ligas</h3>
+                <p class="text-white/60 text-sm mb-4">Ligas disponibles por país (México, España, Inglaterra...)</p>
+                <span class="text-fifa-green group-hover:text-green-400 text-sm font-semibold">Ver ligas →</span>
+            </a>
+        </div>
+
+        <!-- Quick Info -->
+        <div class="mt-16 bg-white/5 rounded-xl p-6 border border-white/10">
+            <h3 class="text-white font-bold mb-2">ℹ️ Información de la API</h3>
+            <p class="text-white/60 text-sm">
+                Plan gratuito: 100 peticiones por día | Host: v3.football.api-sports.io
+            </p>
+        </div>
+    </div>
+</body>
+</html>

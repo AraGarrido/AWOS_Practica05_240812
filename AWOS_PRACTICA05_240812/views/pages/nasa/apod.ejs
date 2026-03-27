@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/nasa" class="text-white hover:text-white/80 transition flex items-center gap-2">
+                    ← Volver a NASA
+                </a>
+                <h1 class="text-2xl font-bold text-white">Astronomy Picture of the Day</h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12">
+        
+        <!-- Date Selector -->
+        <div class="max-w-md mx-auto mb-12">
+            <form action="/nasa/apod" method="GET" class="flex gap-4">
+                <input type="date" 
+                       name="date" 
+                       value="<%= apod.date || new Date().toISOString().split('T')[0] %>"
+                       class="flex-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white">
+                <button type="submit" 
+                        class="bg-nasa-blue hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+                    Buscar
+                </button>
+            </form>
+        </div>
+
+        <!-- APOD Display -->
+        <% if (apod) { %>
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                
+                <!-- Title and Date -->
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-white mb-2"><%= apod.title %></h2>
+                    <p class="text-white/60"><%= apod.date %></p>
+                </div>
+                
+                <!-- Image/Video Display -->
+                <% if (apod.media_type === 'image') { %>
+                    <div class="mb-6 flex justify-center">
+                        <img src="<%= apod.hdurl || apod.url %>" 
+                             alt="<%= apod.title %>"
+                             class="rounded-lg max-w-full h-auto max-h-96 shadow-2xl border-2 border-white/20">
+                    </div>
+                <% } else if (apod.media_type === 'video') { %>
+    <div class="mb-6 aspect-video">
+        <iframe src="<%= apod.url %>" 
+                class="w-full h-full rounded-lg bg-gray-800"
+                frameborder="0"
+                allowfullscreen>
+        </iframe>
+    </div>
+    <div class="text-center mt-4">
+        <p class="text-white/70 text-sm mb-2">¿El navegador bloqueó el video por seguridad?</p>
+        <a href="<%= apod.url %>" target="_blank" rel="noopener noreferrer" 
+           class="inline-block bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg transition border border-white/30">
+            Ver contenido original en nueva pestaña ↗
+        </a>
+    </div>
+<% } %>
+                
+                <!-- Explanation -->
+                <div class="prose prose-invert max-w-none">
+                    <p class="text-white/80 text-lg leading-relaxed"><%= apod.explanation %></p>
+                </div>
+                
+                <!-- Copyright -->
+                <% if (apod.copyright) { %>
+                    <p class="text-white/40 text-sm mt-4 text-right">© <%= apod.copyright %></p>
+                <% } %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

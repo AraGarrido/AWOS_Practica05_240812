@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+    <nav class="bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/nasa" class="text-white hover:text-white/80 transition flex items-center gap-2">← Volver a NASA</a>
+                <h1 class="text-2xl font-bold text-white">Near Earth Objects</h1>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-12">
+        <!-- Formulario de fechas -->
+        <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-8">
+            <form action="/nasa/neo" method="GET" class="grid md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-white/70 text-sm mb-2">Fecha inicio</label>
+                    <input type="date" name="start_date" value="<%= start_date %>" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white">
+                </div>
+                <div>
+                    <label class="block text-white/70 text-sm mb-2">Fecha fin</label>
+                    <input type="date" name="end_date" value="<%= end_date %>" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white">
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full bg-nasa-blue hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition">Buscar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Resultados -->
+        <% if (data && data.near_earth_objects) { %>
+            <% const fechas = Object.keys(data.near_earth_objects); %>
+            <% fechas.forEach(fecha => { %>
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-white mb-4"><%= fecha %></h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <% data.near_earth_objects[fecha].forEach(astro => { %>
+                            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20">
+                                <h4 class="text-lg font-bold text-white"><%= astro.name %></h4>
+                                <p class="text-white/70 text-sm">Diámetro: <%= astro.estimated_diameter.kilometers.estimated_diameter_max.toFixed(2) %> km</p>
+                                <p class="text-white/70 text-sm">Peligroso: <%= astro.is_potentially_hazardous_asteroid ? 'Sí' : 'No' %></p>
+                                <p class="text-white/70 text-sm">Velocidad: <%= astro.close_approach_data[0].relative_velocity.kilometers_per_hour %> km/h</p>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p class="text-white/60 text-center py-12">No hay datos de asteroides para estas fechas.</p>
+        <% } %>
+    </div>
+</body>
+</html>

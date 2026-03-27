@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/nasa" class="text-white hover:text-white/80 transition flex items-center gap-2">
+                    ← Volver a NASA
+                </a>
+                <h1 class="text-2xl font-bold text-white">Biblioteca de Imágenes NASA</h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12">
+        <!-- Search Box -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <form action="/nasa/library" method="GET" class="flex gap-4">
+                <input type="text"
+                       name="query"
+                       value="<%= searchTerm %>"
+                       placeholder="Buscar imágenes (ej: earth, moon, solar system...)"
+                       class="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40">
+                <button type="submit"
+                        class="bg-nasa-blue hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                    Buscar
+                </button>
+            </form>
+        </div>
+
+        <!-- Results Grid -->
+        <% if (images && images.length > 0) { %>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <% images.forEach(item => { %>
+                    <% const imageUrl = item.links && item.links[0] ? item.links[0].href : ''; %>
+                    <% if (imageUrl) { %>
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl overflow-hidden border border-white/20 hover:transform hover:scale-105 transition duration-300">
+                            <img src="<%= imageUrl %>"
+                                 alt="<%= item.data[0].title %>"
+                                 class="w-full h-48 object-cover"
+                                 loading="lazy">
+                            <div class="p-4">
+                                <h3 class="text-white font-semibold text-lg mb-1 truncate"><%= item.data[0].title %></h3>
+                                <p class="text-white/60 text-sm mb-2"><%= item.data[0].photographer || 'NASA' %></p>
+                                <p class="text-white/40 text-xs"><%= item.data[0].date_created ? new Date(item.data[0].date_created).toLocaleDateString() : '' %></p>
+                            </div>
+                        </div>
+                    <% } %>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="text-center py-12">
+                <p class="text-white/60 text-xl">No se encontraron imágenes para "<%= searchTerm %>".</p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

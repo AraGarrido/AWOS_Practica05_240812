@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/fifa" class="text-white hover:text-white/80 transition flex items-center gap-2">
+                    ← Volver a FIFA
+                </a>
+                <h1 class="text-2xl font-bold text-white">Ligas Disponibles</h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12">
+        
+        <!-- Country Selector -->
+        <div class="max-w-md mx-auto mb-12">
+            <form action="/fifa/leagues" method="GET" class="flex gap-4">
+                <select name="country" class="flex-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white">
+                    <option value="Mexico" <%= country == 'Mexico' ? 'selected' : '' %>>México</option>
+                    <option value="Spain" <%= country == 'Spain' ? 'selected' : '' %>>España</option>
+                    <option value="England" <%= country == 'England' ? 'selected' : '' %>>Inglaterra</option>
+                    <option value="Italy" <%= country == 'Italy' ? 'selected' : '' %>>Italia</option>
+                    <option value="Germany" <%= country == 'Germany' ? 'selected' : '' %>>Alemania</option>
+                    <option value="Argentina" <%= country == 'Argentina' ? 'selected' : '' %>>Argentina</option>
+                    <option value="Brazil" <%= country == 'Brazil' ? 'selected' : '' %>>Brasil</option>
+                </select>
+                <button type="submit" 
+                        class="bg-fifa-green hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+                    Ver
+                </button>
+            </form>
+        </div>
+
+        <!-- Leagues Grid -->
+        <% if (leagues && leagues.length > 0) { %>
+            <div class="grid md:grid-cols-2 gap-6">
+                <% leagues.forEach(league => { %>
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                        <div class="flex items-center gap-4">
+                            <% if (league.league.logo) { %>
+                                <img src="<%= league.league.logo %>" 
+                                     alt="<%= league.league.name %>"
+                                     class="w-16 h-16 object-contain">
+                            <% } %>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-white"><%= league.league.name %></h3>
+                                <p class="text-white/60">
+                                    <%= league.country.name %> 
+                                    <% if (league.country.flag) { %>
+                                        <img src="<%= league.country.flag %>" class="inline w-4 h-3 ml-2">
+                                    <% } %>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-4 mt-6 text-center">
+                            <div class="bg-white/5 rounded-lg p-2">
+                                <div class="text-white font-bold"><%= league.seasons[0]?.year || 'N/A' %></div>
+                                <div class="text-white/40 text-xs">Temporada</div>
+                            </div>
+                            <div class="bg-white/5 rounded-lg p-2">
+                                <div class="text-white font-bold"><%= league.seasons[0]?.coverage?.fixtures?.events ? 'Sí' : 'No' %></div>
+                                <div class="text-white/40 text-xs">Estadísticas</div>
+                            </div>
+                            <div class="bg-white/5 rounded-lg p-2">
+                                <div class="text-white font-bold"><%= league.seasons[0]?.coverage?.players?.top_scorers ? 'Sí' : 'No' %></div>
+                                <div class="text-white/40 text-xs">Top Goleadores</div>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

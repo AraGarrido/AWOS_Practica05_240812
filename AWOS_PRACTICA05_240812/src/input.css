@@ -1,0 +1,20 @@
+@import "tailwindcss";
+/* Le decimos a Tailwind que busque las clases en tu carpeta views */
+@source "../views";
+
+/* Aquí configuramos tus colores personalizados (Nueva sintaxis v4) */
+@theme {
+  --color-nasa-blue: #0B3D91;
+  --color-nasa-red: #FC3D21;
+  
+  --color-fifa-green: #0B4F37;
+  --color-fifa-blue: #3266CC;
+  
+  --color-inegi-purple: #6B21A8;
+  --color-inegi-teal: #14B8A6;
+}
+@layer base {
+  select option {
+    @apply text-white;
+  }
+}
